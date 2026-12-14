@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '../../i18n/ui';
-import { useTranslations, pick } from '../../i18n/utils';
+import { useTranslations, pick, withBase } from '../../i18n/utils';
 import { profile } from '../../data/profile';
 import Section from '../ui/Section.astro';
 
@@ -41,7 +41,7 @@ const howIWork = {
     </div>
     <div class="order-first md:order-last">
       <img
-        src={profile.photo}
+        src={withBase(profile.photo)}
         alt={pick(profile.photoAlt, lang)}
         width="320"
         height="400"

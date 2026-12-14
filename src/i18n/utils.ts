@@ -1,8 +1,29 @@
 import { ui, defaultLang, showDefaultLang, type Lang, type UiKey } from './ui';
 
+// Astro injects the configured `base` here: '/' for a root deploy, '/portfolio/'
+// for the GitHub Pages project site. Normalized to no trailing slash below.
+const RAW_BASE = import.meta.env.BASE_URL || '/';
+const BASE = RAW_BASE.replace(/\/+$/, ''); // '' for root, '/portfolio' otherwise
+
+/** Prefix a root-relative app path with the deployment base. */
+export function withBase(path: string): string {
+  const clean = '/' + path.replace(/^\/+/, '');
+  return clean === '/' ? `${BASE}/` : `${BASE}${clean}`;
+}
+
+/**
+ * Remove the deployment base from a pathname so language detection works the
+ * same whether or not `Astro.url.pathname` includes the base.
+ */
+function stripBase(pathname: string): string {
+  let p = pathname;
+  if (BASE && (p === BASE || p.startsWith(`${BASE}/`))) p = p.slice(BASE.length);
+  return p.startsWith('/') ? p : `/${p}`;
+}
+
 /** Detect the active language from the URL pathname (/es/... → 'es'). */
 export function getLangFromUrl(url: URL): Lang {
-  const [, maybeLang] = url.pathname.split('/');
+  const [, maybeLang] = stripBase(url.pathname).split('/');
   if (maybeLang in ui) return maybeLang as Lang;
   return defaultLang;
 }
@@ -15,20 +36,21 @@ export function useTranslations(lang: Lang) {
 }
 
 /**
- * Prefix a root-relative path with the language segment.
- * EN (default) stays unprefixed unless `showDefaultLang` is true.
- * localizePath('/', 'es')           -> '/es/'
- * localizePath('/projects/x', 'es') -> '/es/projects/x'
+ * Localized, base-prefixed href for an internal route.
+ * EN (default) stays unprefixed by language unless `showDefaultLang` is true.
+ * localizePath('/', 'es')           -> '/portfolio/es'
+ * localizePath('/projects/x', 'en') -> '/portfolio/projects/x'
  */
 export function localizePath(path: string, lang: Lang): string {
   const clean = '/' + path.replace(/^\/+/, '');
-  if (lang === defaultLang && !showDefaultLang) return clean;
-  return `/${lang}${clean === '/' ? '' : clean}` || `/${lang}`;
+  const localized =
+    lang === defaultLang && !showDefaultLang ? clean : `/${lang}${clean === '/' ? '' : clean}`;
+  return withBase(localized);
 }
 
 /** The equivalent path in the "other" language, preserving the current route. */
 export function alternatePath(url: URL, to: Lang): string {
-  const segments = url.pathname.split('/').filter(Boolean);
+  const segments = stripBase(url.pathname).split('/').filter(Boolean);
   if (segments[0] in ui) segments.shift(); // drop existing lang prefix
   const rest = '/' + segments.join('/');
   return localizePath(rest === '/' ? '/' : rest, to);

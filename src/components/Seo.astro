@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '../i18n/ui';
-import { alternatePath } from '../i18n/utils';
+import { alternatePath, withBase } from '../i18n/utils';
 
 interface Props {
   title: string;
@@ -12,8 +12,10 @@ interface Props {
 const { title, description, lang, ogImage = '/og/og-default.svg', noindex = false } = Astro.props;
 
 const site = Astro.site ?? new URL('http://localhost:4321');
-const canonical = new URL(Astro.url.pathname, site);
-const ogImageUrl = new URL(ogImage, site);
+// Build every URL from the base-aware localized path so canonical/hreflang/OG
+// stay correct whether or not Astro.url.pathname already includes the base.
+const canonical = new URL(alternatePath(Astro.url, lang), site);
+const ogImageUrl = new URL(withBase(ogImage), site);
 
 // hreflang alternates for the current route in both languages + x-default.
 const enHref = new URL(alternatePath(Astro.url, 'en'), site).toString();

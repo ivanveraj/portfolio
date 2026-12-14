@@ -3,11 +3,13 @@ import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
-// `site` drives canonical URLs, hreflang, sitemap and Open Graph. This is a
-// GitHub Pages *user site* (served at the domain root), so no `base` is needed.
-// If you later move to a custom domain, update this value.
+// GitHub Pages *project site*: served from a sub-path. `site` is the domain and
+// `base` is the repo sub-path, so canonical URLs, hreflang, sitemap, assets and
+// internal links all resolve under /portfolio/. If you move to a user site
+// (repo named `ivanveraj.github.io`) or a custom domain, set base back to '/'.
 export default defineConfig({
   site: 'https://ivanveraj.github.io',
+  base: '/portfolio',
   output: 'static',
   integrations: [
     react(),

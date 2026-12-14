@@ -1,7 +1,7 @@
 ---
 import type { Lang } from '../../i18n/ui';
 import type { Project } from '../../lib/types';
-import { useTranslations, localizePath, pick } from '../../i18n/utils';
+import { useTranslations, localizePath, pick, withBase } from '../../i18n/utils';
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import Todo from '../ui/Todo.astro';
@@ -83,7 +83,7 @@ const body: { key: string; label: string; value: Project['problem'] }[] = [
     </header>
 
     <img
-      src={project.heroImage}
+      src={withBase(project.heroImage)}
       alt={project.gallery[0] ? pick(project.gallery[0].alt, lang) : pick(project.title, lang)}
       width="1280"
       height="720"
@@ -111,7 +111,7 @@ const body: { key: string; label: string; value: Project['problem'] }[] = [
             {project.gallery.map((img) => (
               <li>
                 <img
-                  src={img.src}
+                  src={withBase(img.src)}
                   alt={pick(img.alt, lang)}
                   width="960"
                   height="540"

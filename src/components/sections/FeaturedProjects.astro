@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '../../i18n/ui';
-import { useTranslations, localizePath, pick } from '../../i18n/utils';
+import { useTranslations, localizePath, pick, withBase } from '../../i18n/utils';
 import { featuredProjects } from '../../data/projects';
 import Section from '../ui/Section.astro';
 import ProjectFilters, { type ProjectCard } from '../islands/ProjectFilters.tsx';
@@ -19,7 +19,7 @@ const cards: ProjectCard[] = featuredProjects.map((p) => ({
   dates: p.dates,
   stack: p.stack,
   href: localizePath(`/projects/${p.slug}`, lang),
-  image: p.heroImage,
+  image: withBase(p.heroImage),
   imageAlt: p.gallery[0] ? pick(p.gallery[0].alt, lang) : pick(p.title, lang),
 }));
 ---

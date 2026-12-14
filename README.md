@@ -119,9 +119,16 @@ sitemap and OG tags.
 ### Netlify
 - Build: `npm run build` · Publish directory: `dist` · add the env var.
 
-### GitHub Pages
-- Set `site` (and `base` if serving from a sub-path) in `astro.config.mjs`.
-- Use the official Astro GitHub Pages Action to build and deploy `dist/`.
+### GitHub Pages (current deploy)
+- **Live:** https://ivanveraj.github.io/portfolio/
+- This is a **project site**, so `astro.config.mjs` sets `site: 'https://ivanveraj.github.io'`
+  and `base: '/portfolio'`. Pages source is **GitHub Actions** (`.github/workflows/deploy.yml`),
+  so every push to `main` rebuilds and deploys automatically.
+- If you later rename the repo to `ivanveraj.github.io` (user site) or add a custom
+  domain, set `base` back to `'/'` and update the `robots.txt` sitemap URL.
+- Note: on a project site `robots.txt` lives under `/portfolio/` and is not read by
+  crawlers at the domain root — submit the sitemap URL manually in Search Console.
+- Add `PUBLIC_FORMSPREE_ID` as a repo **Actions secret** so the contact form works.
 
 ---
 
