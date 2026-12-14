@@ -3,8 +3,8 @@ import type { Lang } from '../../i18n/ui';
 import { useTranslations } from '../../i18n/utils';
 import { profile } from '../../data/profile';
 import Section from '../ui/Section.astro';
+import Button from '../ui/Button.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
-import ContactForm from '../islands/ContactForm.tsx';
 
 interface Props {
   lang: Lang;
@@ -12,52 +12,45 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const labels = {
-  name: t('contact.name'),
-  email: t('contact.email'),
-  message: t('contact.message'),
-  send: t('contact.send'),
-  sending: t('contact.sending'),
-  success: t('contact.success'),
-  error: t('contact.error'),
-  unconfigured: t('contact.unconfigured'),
-};
+const isHttp = (url: string) => url.startsWith('http');
 ---
 
 <Section id="contact" title={t('section.contact')}>
-  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
     <div>
-      <p class="max-w-md text-lg leading-relaxed text-content-muted">
-        {
-          lang === 'es'
-            ? '¿Buscas un ingeniero Laravel senior para pagos, SaaS o e-commerce? Hablemos.'
-            : 'Looking for a senior Laravel engineer for payments, SaaS or e-commerce? Let’s talk.'
-        }
-      </p>
-      <ul class="mt-6 space-y-3">
-        {
-          profile.socials.map((social) => (
-            <li>
-              <a
-                href={social.url}
-                class="inline-flex items-center gap-3 text-content transition-colors hover:text-accent"
-                target={social.icon === 'email' ? undefined : '_blank'}
-                rel={social.icon === 'email' ? undefined : 'noopener noreferrer'}
-              >
-                <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-content-muted">
-                  <SocialIcon icon={social.icon} />
-                </span>
-                <span class="text-sm font-medium">
+      <p class="max-w-md text-lg leading-relaxed text-content-muted">{t('contact.lead')}</p>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <Button href={`mailto:${profile.email}`}>{t('cta.emailMe')}</Button>
+        <Button href={profile.socials.find((s) => s.icon === 'whatsapp')?.url} variant="secondary" external>
+          {t('cta.whatsapp')}
+        </Button>
+      </div>
+    </div>
+
+    <ul class="space-y-3">
+      {
+        profile.socials.map((social) => (
+          <li>
+            <a
+              href={social.url}
+              class="group flex items-center gap-3 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent/60"
+              target={isHttp(social.url) ? '_blank' : undefined}
+              rel={isHttp(social.url) ? 'noopener noreferrer' : undefined}
+            >
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-bg text-content-muted transition-colors group-hover:text-accent">
+                <SocialIcon icon={social.icon} />
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold capitalize text-content">{social.icon === 'email' ? 'Email' : social.icon}</span>
+                <span class="block truncate text-sm text-content-muted">
                   {social.icon === 'email' ? profile.email : social.label}
                 </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-    <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
-      <ContactForm client:visible labels={labels} fallbackEmail={profile.email} />
-    </div>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </Section>

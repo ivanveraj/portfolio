@@ -1,14 +1,13 @@
 ---
 import type { Lang } from '../i18n/ui';
-import { useTranslations } from '../i18n/utils';
 import { profile } from '../data/profile';
 
 interface Props {
   lang: Lang;
 }
-const { lang } = Astro.props;
-const t = useTranslations(lang);
+const { lang: _lang } = Astro.props;
 const year = new Date().getFullYear();
+const isHttp = (url: string) => url.startsWith('http');
 ---
 
 <footer class="border-t border-border/60 bg-surface/40">
@@ -16,7 +15,7 @@ const year = new Date().getFullYear();
     class="mx-auto flex max-w-content flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8"
   >
     <p class="text-sm text-content-muted">
-      &copy; {year} {profile.name}. {t('footer.built')}
+      &copy; {year} {profile.name}.
     </p>
     <ul class="flex items-center gap-4">
       {
@@ -25,8 +24,8 @@ const year = new Date().getFullYear();
             <a
               href={social.url}
               class="text-sm text-content-muted transition-colors hover:text-accent"
-              target={social.icon === 'email' ? undefined : '_blank'}
-              rel={social.icon === 'email' ? undefined : 'noopener noreferrer'}
+              target={isHttp(social.url) ? '_blank' : undefined}
+              rel={isHttp(social.url) ? 'noopener noreferrer' : undefined}
             >
               {social.label}
             </a>

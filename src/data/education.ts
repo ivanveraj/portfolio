@@ -15,7 +15,7 @@ export const education: EducationItem[] = [
       en: 'B.A. Social Sciences Education and Local Development',
       es: 'Licenciatura en Educación en Ciencias Sociales y Desarrollo Local',
     },
-    dates: '2026',
+    dates: '2019 – 2026',
   },
   {
     institution: 'ISER',

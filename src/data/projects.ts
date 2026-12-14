@@ -12,7 +12,7 @@ export const projects: Project[] = [
     order: 1,
     title: { en: 'Convesio Console', es: 'Convesio Console' },
     company: { en: 'Convesio', es: 'Convesio' },
-    role: { en: 'Senior Software Developer', es: 'Desarrollador de Software Senior' },
+    role: { en: 'Senior Software Developer · Console', es: 'Desarrollador de Software Senior · Console' },
     dates: 'Jun 2026 – Nov 2026',
     summary: {
       en: 'Control panel to create and manage WordPress sites hosted across multiple server clusters, including Express Sites.',
@@ -59,8 +59,8 @@ export const projects: Project[] = [
     featured: true,
     order: 2,
     title: { en: 'PeachPay for WooCommerce', es: 'PeachPay para WooCommerce' },
-    company: { en: 'PeachPay', es: 'PeachPay' },
-    role: { en: 'Senior Software Developer', es: 'Desarrollador de Software Senior' },
+    company: { en: 'Convesio', es: 'Convesio' },
+    role: { en: 'Senior Software Developer · PeachPay', es: 'Desarrollador de Software Senior · PeachPay' },
     dates: 'Oct 2025 – Jun 2026',
     summary: {
       en: 'Multi-gateway WooCommerce checkout and payments plugin.',
@@ -77,7 +77,10 @@ export const projects: Project[] = [
       en: 'I built and maintained integrations and webhooks for ConvesioPay, Stripe, PayPal, NMI and Authorize.net; set up CI/CD with GitHub Actions and automated tests; ran QA of payment flows in sandbox mode; shipped production releases; fixed customer-specific conflicts with other plugins’ hooks and actions; and remediated security-audit findings.',
       es: 'Construí y mantuve integraciones y webhooks para ConvesioPay, Stripe, PayPal, NMI y Authorize.net; configuré CI/CD con GitHub Actions y pruebas automatizadas; realicé QA de los flujos de pago en modo sandbox; publiqué versiones en producción; resolví conflictos específicos de clientes con hooks y actions de otros plugins; y corregí hallazgos de auditorías de seguridad.',
     },
-    keyDecision: null, // TODO: describe a key technical decision for this project
+    keyDecision: {
+      en: 'Gate every change behind GitHub Actions automated tests and sandbox payment-flow QA before release, so updates to a multi-gateway checkout could ship across customer sites without breaking live payments.',
+      es: 'Condicioné cada cambio a pruebas automatizadas con GitHub Actions y QA de los flujos de pago en sandbox antes de publicar, para que las actualizaciones de un checkout multi-pasarela llegaran a los sitios de clientes sin romper pagos en producción.',
+    },
     results: null, // TODO: add measurable results
     gallery: [
       {

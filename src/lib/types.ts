@@ -8,7 +8,7 @@ export interface SocialLink {
   label: string;
   url: string;
   /** key used to pick an inline icon in the UI */
-  icon: 'email' | 'linkedin' | 'github';
+  icon: 'email' | 'linkedin' | 'github' | 'whatsapp' | 'phone';
 }
 
 export interface Profile {
@@ -17,9 +17,14 @@ export interface Profile {
   valueProp: Localized;
   location: Localized;
   email: string;
+  phone: string;
+  /** digits only, for wa.me links */
+  whatsapp: string;
   socials: SocialLink[];
   cv: { en: string; es: string };
   summary: Localized;
+  /** short, emphasized AI-workflow highlight */
+  aiHighlight: Localized;
   badges: string[];
   photo: string;
   photoAlt: Localized;

@@ -3,33 +3,72 @@ import type { Lang } from '../../i18n/ui';
 import { useTranslations, localizePath, pick, withBase } from '../../i18n/utils';
 import { featuredProjects } from '../../data/projects';
 import Section from '../ui/Section.astro';
-import ProjectFilters, { type ProjectCard } from '../islands/ProjectFilters.tsx';
+import Todo from '../ui/Todo.astro';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-
-const cards: ProjectCard[] = featuredProjects.map((p) => ({
-  slug: p.slug,
-  title: pick(p.title, lang),
-  summary: pick(p.summary, lang),
-  role: p.role ? pick(p.role, lang) : null,
-  dates: p.dates,
-  stack: p.stack,
-  href: localizePath(`/projects/${p.slug}`, lang),
-  image: withBase(p.heroImage),
-  imageAlt: p.gallery[0] ? pick(p.gallery[0].alt, lang) : pick(p.title, lang),
-}));
 ---
 
 <Section id="projects" title={t('section.featured')}>
-  <ProjectFilters
-    client:visible
-    projects={cards}
-    allLabel={t('projects.all')}
-    viewLabel={t('projects.viewCase')}
-    todoLabel={t('todo')}
-  />
+  <ul class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    {
+      featuredProjects.map((p) => (
+        <li>
+          <a
+            href={localizePath(`/projects/${p.slug}`, lang)}
+            class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-200 hover:-translate-y-1 hover:border-accent/60"
+          >
+            <div class="aspect-[16/9] overflow-hidden border-b border-border bg-surface-2">
+              <img
+                src={withBase(p.heroImage)}
+                alt={p.gallery[0] ? pick(p.gallery[0].alt, lang) : pick(p.title, lang)}
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-content-muted">
+                {p.role ? <span>{pick(p.role, lang)}</span> : <Todo label={t('todo')} />}
+                {p.dates ? (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{p.dates}</span>
+                  </>
+                ) : (
+                  <Todo label={t('todo')} />
+                )}
+              </div>
+              <h3 class="text-xl font-bold tracking-tight text-content group-hover:text-accent">
+                {pick(p.title, lang)}
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-content-muted">{pick(p.summary, lang)}</p>
+              {p.stack.length > 0 ? (
+                <ul class="mt-4 flex flex-wrap gap-1.5">
+                  {p.stack.slice(0, 5).map((s) => (
+                    <li class="rounded-full border border-border bg-bg px-2.5 py-0.5 text-xs text-content-muted">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div class="mt-4">
+                  <Todo label={t('todo')} note="stack" />
+                </div>
+              )}
+              <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                {t('projects.viewCase')}
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </Section>

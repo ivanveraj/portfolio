@@ -12,14 +12,14 @@ const t = useTranslations(lang);
 
 const howIWork = {
   en: [
-    { title: 'AI-augmented workflow', body: 'I direct tools like Claude and Cursor to move fast, while owning every architectural and quality decision.' },
     { title: 'Ownership', body: 'I take features from problem to production: architecture, implementation, tests, QA and releases.' },
-    { title: 'Clean, reviewable code', body: 'Readable, tested code and thorough code reviews — especially around payments, where correctness is non-negotiable.' },
+    { title: 'Clean, reviewable code', body: 'Readable, tested code and thorough reviews — especially around payments, where correctness is non-negotiable.' },
+    { title: 'Built for US teams', body: 'Full UTC-5 overlap with US time zones and clear async communication, so remote collaboration just works.' },
   ],
   es: [
-    { title: 'Flujo potenciado por IA', body: 'Dirijo herramientas como Claude y Cursor para avanzar rápido, siendo responsable de cada decisión de arquitectura y calidad.' },
     { title: 'Responsabilidad end-to-end', body: 'Llevo las funcionalidades del problema a producción: arquitectura, implementación, pruebas, QA y releases.' },
     { title: 'Código limpio y revisable', body: 'Código legible y probado, con revisiones exhaustivas — sobre todo en pagos, donde la corrección no es negociable.' },
+    { title: 'Hecho para equipos de EE. UU.', body: 'Solapamiento total (UTC-5) con las zonas horarias de EE. UU. y comunicación asíncrona clara: el trabajo remoto fluye.' },
   ],
 }[lang];
 ---
@@ -28,6 +28,19 @@ const howIWork = {
   <div class="grid grid-cols-1 gap-10 md:grid-cols-[1fr_320px] md:gap-14">
     <div>
       <p class="max-w-2xl text-lg leading-relaxed text-content-muted">{pick(profile.summary, lang)}</p>
+
+      <div class="mt-8 rounded-2xl border border-accent/30 bg-accent/5 p-6">
+        <div class="mb-2 flex items-center gap-2">
+          <svg class="h-5 w-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" stroke-linecap="round" />
+          </svg>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-accent">
+            {lang === 'es' ? 'Desarrollo potenciado por IA' : 'AI-augmented development'}
+          </h3>
+        </div>
+        <p class="text-[15px] leading-relaxed text-content">{pick(profile.aiHighlight, lang)}</p>
+      </div>
+
       <ul class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
         {
           howIWork.map((item) => (

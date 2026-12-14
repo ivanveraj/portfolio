@@ -73,8 +73,9 @@ The accent is teal by default — change `--accent` / `--accent-strong` in both 
 
 ## Assets you need to add
 
-- **CV PDFs** → `public/cv/Ivan_Vera_CV_EN.pdf` and `public/cv/Ivan_Vera_CV_ES.pdf`
-  (the "Download CV" button links to these).
+- **CV PDFs** → `public/cv/Ivan_Vera_CV_EN.pdf` is in place (English). Add a
+  Spanish `public/cv/Ivan_Vera_CV_ES.pdf` and update `profile.cv.es`; until then
+  the Spanish "Download CV" button serves the English PDF.
 - **Project images** → replace the SVG placeholders in `public/projects/<slug>/`
   (`hero.svg` + `screenshot-*.svg`). You can swap to `.png`/`.jpg`; just update the
   paths in `src/data/projects.ts`.
@@ -87,37 +88,27 @@ The accent is teal by default — change `--accent` / `--accent-strong` in both 
 
 ---
 
-## Contact form
+## Contact
 
-Uses [Formspree](https://formspree.io):
-
-1. Create a form, copy its ID (the part after `/f/` in the endpoint).
-2. Copy `.env.example` → `.env` and set `PUBLIC_FORMSPREE_ID=xxxxxxx`.
-
-Without the env var, the form shows a note and a direct `mailto:` link instead of
-failing silently. To use Resend instead, add a serverless endpoint under
-`src/pages/api/` and keep the key **without** the `PUBLIC_` prefix (server-only).
+The contact section uses **direct links** — email, WhatsApp and phone — plus
+LinkedIn and GitHub. There's no form backend to configure (and no env vars). Edit
+these in `src/data/profile.ts` (`email`, `phone`, `whatsapp`, `socials`).
 
 ---
 
 ## Deploy (free hosting)
 
-Output is fully static (`dist/`), so any of these free tiers work. Set the final
-URL in `astro.config.mjs` (`site:`) first — it drives canonical URLs, hreflang,
-sitemap and OG tags.
+Output is fully static (`dist/`), so any of these free tiers work. No environment
+variables are required.
 
-### Cloudflare Pages (recommended)
-- Framework preset: **Astro**
-- Build command: `npm run build`
-- Output directory: `dist`
-- Add `PUBLIC_FORMSPREE_ID` under the project's environment variables.
+### Cloudflare Pages
+- Framework preset: **Astro** · Build: `npm run build` · Output: `dist`
 
 ### Vercel
-- Import the repo; Vercel auto-detects Astro.
-- Build: `npm run build` · Output: `dist` · add the env var in project settings.
+- Import the repo; Vercel auto-detects Astro. Build: `npm run build` · Output: `dist`
 
 ### Netlify
-- Build: `npm run build` · Publish directory: `dist` · add the env var.
+- Build: `npm run build` · Publish directory: `dist`
 
 ### GitHub Pages (current deploy)
 - **Live:** https://ivanveraj.github.io/portfolio/
@@ -128,7 +119,6 @@ sitemap and OG tags.
   domain, set `base` back to `'/'` and update the `robots.txt` sitemap URL.
 - Note: on a project site `robots.txt` lives under `/portfolio/` and is not read by
   crawlers at the domain root — submit the sitemap URL manually in Search Console.
-- Add `PUBLIC_FORMSPREE_ID` as a repo **Actions secret** so the contact form works.
 
 ---
 
@@ -151,23 +141,18 @@ These are the fields currently rendering a TODO marker on the site:
 - [ ] Confirm GitHub profile URL (`src/data/profile.ts` — currently `github.com/ivanveraj`).
 
 **Projects (`src/data/projects.ts`)**
-- [ ] **Convesio Console** — Results.
-- [ ] **PeachPay for WooCommerce** — Key technical decision; Results.
+- [ ] **Convesio Console** — Results (metrics/outcomes).
+- [ ] **PeachPay for WooCommerce** — Results (metrics/outcomes).
 - [ ] **Haiderr** — Dates; stack; project URL; key decision (tenancy strategy); results.
 - [ ] **Road2College** — Company; role; dates; the problem; what I built; key decision; results.
 - [ ] **Auckland Weddings** — Company; role; dates; stack; the problem; what I built; key decision; results.
 
 **Experience (`src/data/experience.ts`)**
-- [ ] Confirm job titles for ConvesioConvert, AgencyOps, Dominio Estudio, Tecactiva, Pera Dk.
-- [ ] Descriptions for Pera Dk and the Universidad de Pamplona internship.
+- [ ] One-line descriptions for Pera Dk and the Universidad de Pamplona internship (not in the CV).
 
 **Assets**
-- [ ] Add CV PDFs (EN + ES) in `public/cv/`.
-- [ ] Replace placeholder images in `public/projects/<slug>/`, `public/og/og-default.svg`, `public/ivan-vera.svg`.
-
-**Config**
-- [ ] Set `site` to the final domain in `astro.config.mjs`.
-- [ ] Set `PUBLIC_FORMSPREE_ID` (local `.env` + host env vars).
+- [ ] Add a Spanish CV `public/cv/Ivan_Vera_CV_ES.pdf` and update `profile.cv.es` (English CV already in place).
+- [ ] Replace placeholder images in `public/projects/<slug>/`, `public/og/og-default.svg`, `public/ivan-vera.svg` (real screenshots + a real photo; a 1200×630 PNG for OG).
 
 ---
 
@@ -181,7 +166,7 @@ src/
 ├─ layouts/       # BaseLayout
 ├─ components/
 │  ├─ ui/         # Section, Container, Button, Badge, Todo, SocialIcon
-│  ├─ islands/    # React: ThemeToggle, LangToggle, MobileMenu, ProjectFilters, ContactForm
+│  ├─ islands/    # React: ThemeToggle, LangToggle, MobileMenu
 │  ├─ sections/   # Hero, FeaturedProjects, About, Skills, Experience, Education, Contact, CaseStudy, HomeSections
 │  ├─ Header.astro · Footer.astro · Seo.astro
 └─ pages/
