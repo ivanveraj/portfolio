@@ -1,0 +1,28 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  id?: string;
+  title?: string;
+  eyebrow?: string;
+  class?: string;
+  containerClass?: string;
+}
+const { id, title, eyebrow, class: className = '', containerClass = '' } = Astro.props;
+---
+
+<section id={id} class={`scroll-mt-20 py-16 sm:py-24 ${className}`}>
+  <Container class={containerClass}>
+    {
+      (eyebrow || title) && (
+        <header class="mb-10 max-w-2xl">
+          {eyebrow && (
+            <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-accent">{eyebrow}</p>
+          )}
+          {title && <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>}
+        </header>
+      )
+    }
+    <slot />
+  </Container>
+</section>

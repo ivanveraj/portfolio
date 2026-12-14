@@ -1,0 +1,39 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  class?: string;
+  download?: boolean;
+  external?: boolean;
+  [key: string]: unknown;
+}
+const {
+  href,
+  variant = 'primary',
+  class: className = '',
+  download = false,
+  external = false,
+  ...rest
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg';
+const variants = {
+  primary: 'bg-accent text-accent-contrast hover:bg-accent-strong',
+  secondary: 'border border-border bg-surface text-content hover:border-accent hover:text-accent',
+  ghost: 'text-content-muted hover:text-content',
+};
+const cls = `${base} ${variants[variant]} ${className}`;
+const Tag = href ? 'a' : 'button';
+const extAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<Tag
+  class={cls}
+  href={href}
+  download={download ? true : undefined}
+  {...extAttrs}
+  {...rest}
+>
+  <slot />
+</Tag>

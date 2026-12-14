@@ -1,0 +1,54 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, pick } from '../../i18n/utils';
+import { profile } from '../../data/profile';
+import Section from '../ui/Section.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const howIWork = {
+  en: [
+    { title: 'AI-augmented workflow', body: 'I direct tools like Claude and Cursor to move fast, while owning every architectural and quality decision.' },
+    { title: 'Ownership', body: 'I take features from problem to production: architecture, implementation, tests, QA and releases.' },
+    { title: 'Clean, reviewable code', body: 'Readable, tested code and thorough code reviews — especially around payments, where correctness is non-negotiable.' },
+  ],
+  es: [
+    { title: 'Flujo potenciado por IA', body: 'Dirijo herramientas como Claude y Cursor para avanzar rápido, siendo responsable de cada decisión de arquitectura y calidad.' },
+    { title: 'Responsabilidad end-to-end', body: 'Llevo las funcionalidades del problema a producción: arquitectura, implementación, pruebas, QA y releases.' },
+    { title: 'Código limpio y revisable', body: 'Código legible y probado, con revisiones exhaustivas — sobre todo en pagos, donde la corrección no es negociable.' },
+  ],
+}[lang];
+---
+
+<Section id="about" title={t('section.about')}>
+  <div class="grid grid-cols-1 gap-10 md:grid-cols-[1fr_320px] md:gap-14">
+    <div>
+      <p class="max-w-2xl text-lg leading-relaxed text-content-muted">{pick(profile.summary, lang)}</p>
+      <ul class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
+        {
+          howIWork.map((item) => (
+            <li class="rounded-xl border border-border bg-surface p-5">
+              <h3 class="text-base font-semibold text-content">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-content-muted">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="order-first md:order-last">
+      <img
+        src={profile.photo}
+        alt={pick(profile.photoAlt, lang)}
+        width="320"
+        height="400"
+        loading="lazy"
+        decoding="async"
+        class="aspect-[4/5] w-full max-w-xs rounded-2xl border border-border object-cover"
+      />
+    </div>
+  </div>
+</Section>

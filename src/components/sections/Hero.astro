@@ -1,0 +1,47 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, localizePath, pick } from '../../i18n/utils';
+import { profile } from '../../data/profile';
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import Badge from '../ui/Badge.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const home = localizePath('/', lang);
+const cvHref = profile.cv[lang];
+---
+
+<section class="relative overflow-hidden">
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_50%_0%,rgb(var(--accent)/0.12),transparent_70%)]"
+  >
+  </div>
+  <Container class="py-20 sm:py-28">
+    <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-accent">
+      {pick(profile.location, lang)}
+    </p>
+    <h1 class="max-w-4xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+      {profile.name}
+    </h1>
+    <p class="mt-4 max-w-3xl text-xl font-medium text-content sm:text-2xl">
+      {pick(profile.headline, lang)}
+    </p>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-content-muted">
+      {pick(profile.valueProp, lang)}
+    </p>
+
+    <div class="mt-9 flex flex-wrap gap-3">
+      <Button href={`${home}#projects`}>{t('cta.viewProjects')}</Button>
+      <Button href={cvHref} variant="secondary" download>{t('cta.downloadCv')}</Button>
+      <Button href={`${home}#contact`} variant="ghost">{t('cta.contact')}</Button>
+    </div>
+
+    <ul class="mt-10 flex flex-wrap gap-2" aria-label="Core technologies">
+      {profile.badges.map((badge) => <li><Badge>{badge}</Badge></li>)}
+    </ul>
+  </Container>
+</section>

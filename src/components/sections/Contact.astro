@@ -1,0 +1,63 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import { profile } from '../../data/profile';
+import Section from '../ui/Section.astro';
+import SocialIcon from '../ui/SocialIcon.astro';
+import ContactForm from '../islands/ContactForm.tsx';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const labels = {
+  name: t('contact.name'),
+  email: t('contact.email'),
+  message: t('contact.message'),
+  send: t('contact.send'),
+  sending: t('contact.sending'),
+  success: t('contact.success'),
+  error: t('contact.error'),
+  unconfigured: t('contact.unconfigured'),
+};
+---
+
+<Section id="contact" title={t('section.contact')}>
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+    <div>
+      <p class="max-w-md text-lg leading-relaxed text-content-muted">
+        {
+          lang === 'es'
+            ? '¿Buscas un ingeniero Laravel senior para pagos, SaaS o e-commerce? Hablemos.'
+            : 'Looking for a senior Laravel engineer for payments, SaaS or e-commerce? Let’s talk.'
+        }
+      </p>
+      <ul class="mt-6 space-y-3">
+        {
+          profile.socials.map((social) => (
+            <li>
+              <a
+                href={social.url}
+                class="inline-flex items-center gap-3 text-content transition-colors hover:text-accent"
+                target={social.icon === 'email' ? undefined : '_blank'}
+                rel={social.icon === 'email' ? undefined : 'noopener noreferrer'}
+              >
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-content-muted">
+                  <SocialIcon icon={social.icon} />
+                </span>
+                <span class="text-sm font-medium">
+                  {social.icon === 'email' ? profile.email : social.label}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+      <ContactForm client:visible labels={labels} fallbackEmail={profile.email} />
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,35 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, localizePath, pick } from '../../i18n/utils';
+import { featuredProjects } from '../../data/projects';
+import Section from '../ui/Section.astro';
+import ProjectFilters, { type ProjectCard } from '../islands/ProjectFilters.tsx';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const cards: ProjectCard[] = featuredProjects.map((p) => ({
+  slug: p.slug,
+  title: pick(p.title, lang),
+  summary: pick(p.summary, lang),
+  role: p.role ? pick(p.role, lang) : null,
+  dates: p.dates,
+  stack: p.stack,
+  href: localizePath(`/projects/${p.slug}`, lang),
+  image: p.heroImage,
+  imageAlt: p.gallery[0] ? pick(p.gallery[0].alt, lang) : pick(p.title, lang),
+}));
+---
+
+<Section id="projects" title={t('section.featured')}>
+  <ProjectFilters
+    client:visible
+    projects={cards}
+    allLabel={t('projects.all')}
+    viewLabel={t('projects.viewCase')}
+    todoLabel={t('todo')}
+  />
+</Section>

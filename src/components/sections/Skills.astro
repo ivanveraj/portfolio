@@ -1,0 +1,33 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, pick } from '../../i18n/utils';
+import { skillGroups } from '../../data/skills';
+import Section from '../ui/Section.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Section id="skills" title={t('section.skills')} class="bg-surface/30">
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      skillGroups.map((group) => (
+        <div class="reveal rounded-xl border border-border bg-surface p-5">
+          <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">
+            {pick(group.title, lang)}
+          </h3>
+          <ul class="flex flex-wrap gap-1.5">
+            {group.skills.map((skill) => (
+              <li class="rounded-full border border-border bg-bg px-2.5 py-1 text-xs text-content-muted">
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>

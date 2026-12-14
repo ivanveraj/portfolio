@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeSections from '../../components/sections/HomeSections.astro';
+import { profile } from '../../data/profile';
+
+const lang = 'es' as const;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${profile.name} — ${profile.headline.es}`}
+  description={profile.valueProp.es}
+>
+  <HomeSections lang={lang} />
+</BaseLayout>

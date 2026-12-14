@@ -1,0 +1,59 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, pick } from '../../i18n/utils';
+import { education, certifications, languages } from '../../data/education';
+import Section from '../ui/Section.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Section id="education" title={t('section.education')} class="bg-surface/30">
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
+    <div>
+      <ul class="space-y-5">
+        {
+          education.map((item) => (
+            <li class="flex flex-col gap-1 border-b border-border pb-5 last:border-0 sm:flex-row sm:items-baseline sm:justify-between">
+              <div>
+                <h3 class="font-semibold text-content">{pick(item.credential, lang)}</h3>
+                <p class="text-sm text-content-muted">{item.institution}</p>
+              </div>
+              <span class="text-sm text-content-muted">{item.dates}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="space-y-8">
+      <div>
+        <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">
+          {lang === 'es' ? 'Certificaciones' : 'Certifications'}
+        </h3>
+        <ul class="space-y-2">
+          {
+            certifications.map((cert) => (
+              <li class="flex items-start gap-2 text-sm text-content-muted">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                {cert.name}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">
+          {lang === 'es' ? 'Idiomas' : 'Languages'}
+        </h3>
+        <ul class="space-y-1.5">
+          {languages.map((l) => <li class="text-sm text-content-muted">{pick(l, lang)}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>

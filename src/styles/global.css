@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens. Colors are stored as space-separated RGB
+   triplets so Tailwind's `<alpha-value>` modifier works
+   (e.g. bg-accent/20). Edit these to re-theme the whole site.
+   Default theme is DARK (applied via .dark on <html>).
+   ============================================================ */
+:root {
+  /* Light theme */
+  --bg: 255 255 255;
+  --surface: 248 250 252;
+  --surface-2: 241 245 249;
+  --border: 226 232 240;
+  --text: 15 23 42;
+  --muted: 71 85 105;
+  --accent: 13 148 136; /* teal-600 — AA on white */
+  --accent-strong: 15 118 110; /* teal-700 */
+  --accent-contrast: 255 255 255;
+}
+
+.dark {
+  /* Dark theme (default) */
+  --bg: 11 15 20;
+  --surface: 18 24 33;
+  --surface-2: 24 32 43;
+  --border: 30 41 59;
+  --text: 226 232 240;
+  --muted: 148 163 184;
+  --accent: 45 212 191; /* teal-400 — AA on near-black */
+  --accent-strong: 20 184 166; /* teal-500 */
+  --accent-contrast: 2 17 15;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-bg text-content font-sans antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
+
+  ::selection {
+    @apply bg-accent/30;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* On-scroll reveal (progressively enhanced; visible by default if JS/IO absent) */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

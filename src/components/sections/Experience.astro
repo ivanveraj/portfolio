@@ -1,0 +1,38 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, pick } from '../../i18n/utils';
+import { experience } from '../../data/experience';
+import Section from '../ui/Section.astro';
+import Todo from '../ui/Todo.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Section id="experience" title={t('section.experience')}>
+  <ol class="relative ml-2 border-l border-border">
+    {
+      experience.map((item) => (
+        <li class="reveal relative py-5 pl-8">
+          <span class="absolute -left-[7px] top-7 h-3.5 w-3.5 rounded-full border-2 border-accent bg-bg" />
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h3 class="text-base font-semibold text-content">
+              {item.role ? pick(item.role, lang) : <Todo label={t('todo')} />}
+              {item.company && <span class="text-content-muted"> · {item.company}</span>}
+            </h3>
+            <span class="text-sm text-content-muted">{item.dates}</span>
+            {item.location && (
+              <span class="text-sm text-content-muted">· {pick(item.location, lang)}</span>
+            )}
+          </div>
+          <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-content-muted">
+            {item.description ? pick(item.description, lang) : <Todo label={t('todo')} note="description" />}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CaseStudy from '../../../components/sections/CaseStudy.astro';
+import { projects } from '../../../data/projects';
+
+export const getStaticPaths = (() => {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project } = Astro.props;
+const lang = 'es' as const;
+const description = project.summary.es;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${project.title.es} — ${project.role?.es ?? 'Caso de estudio'} · Ivan Vera`}
+  description={description}
+>
+  <CaseStudy project={project} lang={lang} />
+</BaseLayout>
